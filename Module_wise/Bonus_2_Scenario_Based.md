@@ -115,3 +115,11 @@
 **Answer:**
 - **Idempotency:** Design the API to be idempotent (e.g., `PUT` or `DELETE`). Applying the operation multiple times should have the same effect as applying it once.
 - **Transactional Outbox Pattern:** If the operation involves updating the database and publishing an event, write both to the database in a single transaction. A separate relay publisher reads the outbox table, ensuring the event is published exactly once or at least once with idempotency on the consumer side.
+
+### Q16. 🟢 [🌐] Scenario: How would you design a multi-threaded Production Planning Engine or Payroll System to process large datasets concurrently without data inconsistency?
+**Answer:**
+- **Architecture:** Break down the large dataset into smaller chunks or batches. Use a master-worker pattern where a coordinator assigns chunks to workers.
+- **ExecutorService:** Utilize `ExecutorService` (e.g., `FixedThreadPool`) to manage a pool of worker threads. Submit chunks of data as `Callable` or `Runnable` tasks to prevent creating too many threads that could exhaust system resources.
+- **Thread Safety:** Ensure shared resources are accessed safely. Use concurrent collections (like `ConcurrentHashMap`) or avoid shared mutable state entirely by keeping workers stateless. Do not use standard `HashMap` or `ArrayList` across threads.
+- **Transaction Management:** For database writes, ensure that each batch is processed in its own transaction. If one thread fails, its batch is rolled back independently of others. You can use `@Transactional` at the batch service layer.
+- **Optimistic Locking:** When multiple threads might update the same entity, use `@Version` (Optimistic Locking in JPA) to throw an `OptimisticLockException` rather than silently overwriting data.
