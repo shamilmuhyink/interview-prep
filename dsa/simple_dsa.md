@@ -8,6 +8,8 @@ This document contains **50** common, fundamental Data Structures and Algorithms
 ## 🔴 Tier 1: Extremely High Frequency (Must-Know)
 
 ### Q1. Two Sum — Find two numbers that add up to a target.
+**LeetCode description:** Given an array of integers `nums` and an integer `target`, return indices of the two numbers whose sum is `target`. Assume exactly one valid answer and do not use the same element twice.
+**Algorithm:** Scan left to right; for each number, look up `target - number` in a map of previously seen values and indices. Store the current number if no match is found.
 ⚡ **O(N)** Time | **O(N)** Space
 ```java
 public int[] twoSum(int[] nums, int target) {
@@ -23,6 +25,8 @@ public int[] twoSum(int[] nums, int target) {
 ```
 
 ### Q2. Valid Parentheses — Check if brackets are balanced using a Stack.
+**LeetCode description:** Given a string containing only `()[]{}`, determine whether every opening bracket is closed by the same type in the correct order.
+**Algorithm:** Push the expected closing bracket for each opening bracket. On a closing bracket, it must match the stack top; at the end the stack must be empty.
 ⚡ **O(N)** Time | **O(N)** Space
 ```java
 public boolean isValid(String s) {
@@ -38,6 +42,8 @@ public boolean isValid(String s) {
 ```
 
 ### Q3. Reverse a Singly Linked List.
+**LeetCode description:** Given the head of a singly linked list, reverse the list and return the reversed list's head.
+**Algorithm:** Track previous and current nodes. Detach the current node's next temporarily, point it to previous, then advance previous and current.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public ListNode reverseList(ListNode head) {
@@ -53,6 +59,8 @@ public ListNode reverseList(ListNode head) {
 ```
 
 ### Q4. Detect a Cycle in a Linked List (Floyd's Algorithm).
+**LeetCode description:** Given the head of a linked list, determine whether the list has a cycle.
+**Algorithm:** Move one pointer one node at a time and another two nodes at a time. If they meet, there is a cycle.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public boolean hasCycle(ListNode head) {
@@ -67,6 +75,8 @@ public boolean hasCycle(ListNode head) {
 ```
 
 ### Q5. Maximum Subarray Sum (Kadane's Algorithm).
+**LeetCode description:** Given an integer array, find the contiguous subarray with the largest sum and return its sum.
+**Algorithm:** Maintain the best sum ending at each position. Reset a negative running sum before adding the next value, and track the global maximum.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public int maxSubArray(int[] nums) {
@@ -81,6 +91,8 @@ public int maxSubArray(int[] nums) {
 ```
 
 ### Q6. Best Time to Buy and Sell Stock — One transaction for max profit.
+**LeetCode description:** Given an array where `prices[i]` is the stock price on day `i`, choose one earlier buying day and later selling day to maximize profit; return 0 if no profit is possible.
+**Algorithm:** Track the minimum price seen and update the maximum price minus that minimum on each day.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public int maxProfit(int[] prices) {
@@ -94,6 +106,8 @@ public int maxProfit(int[] prices) {
 ```
 
 ### Q7. Merge Two Sorted Linked Lists.
+**LeetCode description:** Merge two sorted singly linked lists into one sorted list and return its head.
+**Algorithm:** Use a dummy node and repeatedly attach the smaller current node, advancing that list. Append whichever list remains.
 ⚡ **O(N + M)** Time | **O(1)** Space
 ```java
 public ListNode mergeTwoLists(ListNode l1, ListNode l2) {
@@ -113,6 +127,8 @@ public ListNode mergeTwoLists(ListNode l1, ListNode l2) {
 ## 🟠 Tier 2: Very High Frequency
 
 ### Q8. Reverse a String (without built-in reverse).
+**LeetCode-style description:** Reverse the characters of a string in place (without returning a character array if an equivalent string method is required).
+**Algorithm:** Convert to a character array, swap characters from both ends toward the middle, then return the constructed string.
 ⚡ **O(N)** Time | **O(N)** Space
 ```java
 public String reverseString(String s) {
@@ -128,6 +144,8 @@ public String reverseString(String s) {
 ```
 
 ### Q9. Palindrome Check — Is a string the same forwards and backwards?
+**LeetCode description:** Given a string, determine whether, after ignoring non-alphanumeric characters and case, it reads the same forward and backward.
+**Algorithm:** Use two pointers. Skip ignored characters, compare lower-case alphanumeric characters, and move inward until pointers meet.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public boolean isPalindrome(String s) {
@@ -143,6 +161,8 @@ public boolean isPalindrome(String s) {
 ```
 
 ### Q10. Anagram Check — Do two strings have the same character frequencies?
+**LeetCode description:** Given two strings, determine whether one is an anagram of the other.
+**Algorithm:** If lengths differ, return false. Increment counts for the first string and decrement counts for the second, then verify all counts are zero.
 ⚡ **O(N)** Time | **O(1)** Space (fixed 26-char array)
 ```java
 public boolean isAnagram(String s, String t) {
@@ -158,6 +178,8 @@ public boolean isAnagram(String s, String t) {
 ```
 
 ### Q11. First Non-Repeating Character in a String.
+**LeetCode description:** Given a string, find the index of the first character that occurs exactly once. Return `-1` if no such character exists.
+**Algorithm:** Count character frequencies in one pass, then scan the string from the beginning and return the first count of one.
 ⚡ **O(N)** Time | **O(1)** Space (fixed 26-char array)
 ```java
 public int firstUniqChar(String s) {
@@ -170,6 +192,8 @@ public int firstUniqChar(String s) {
 ```
 
 ### Q12. Find the Middle of a Linked List (One Pass).
+**LeetCode description:** Given the head of a singly linked list, return the middle node. For two middle nodes, return the second.
+**Algorithm:** Advance a slow pointer one node and a fast pointer two nodes. When fast reaches the end, slow is on the required middle node.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public ListNode middleNode(ListNode head) {
@@ -183,6 +207,8 @@ public ListNode middleNode(ListNode head) {
 ```
 
 ### Q13. Binary Search in a Sorted Array.
+**LeetCode description:** Given a sorted array and target value, find the target's index or return `-1` when it is absent.
+**Algorithm:** Maintain inclusive left/right bounds and repeatedly inspect the middle. Discard the half that cannot contain the target.
 ⚡ **O(log N)** Time | **O(1)** Space
 ```java
 public int binarySearch(int[] arr, int target) {
@@ -198,6 +224,8 @@ public int binarySearch(int[] arr, int target) {
 ```
 
 ### Q14. Longest Substring Without Repeating Characters (Sliding Window).
+**LeetCode description:** Given a string, find the length of the longest substring containing no repeated characters.
+**Algorithm:** Maintain a sliding window and the last index of each character. Move the left boundary past a repeated character, then update the maximum window length.
 ⚡ **O(N)** Time | **O(min(N, M))** Space — M is charset size
 ```java
 public int lengthOfLongestSubstring(String s) {
@@ -218,6 +246,8 @@ public int lengthOfLongestSubstring(String s) {
 ## 🟡 Tier 3: High Frequency
 
 ### Q15. Move Zeroes to the End of an Array (in-place).
+**LeetCode description:** Move all zeroes to the end of an array while maintaining the relative order of nonzero values.
+**Algorithm:** Compact nonzero values into the array prefix, then fill the remaining positions with zero.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public void moveZeroes(int[] nums) {
@@ -229,6 +259,8 @@ public void moveZeroes(int[] nums) {
 ```
 
 ### Q16. Find the Missing Number in [0..N].
+**LeetCode description:** Given `n` distinct numbers in the range `[0, n]` with exactly one missing, find that missing number.
+**Algorithm:** Compute the range sum using `n(n + 1)/2`, subtract the array values, and return the difference.
 ⚡ **O(N)** Time | **O(1)** Space — Uses Gauss formula
 ```java
 public int missingNumber(int[] nums) {
@@ -241,6 +273,8 @@ public int missingNumber(int[] nums) {
 ```
 
 ### Q17. Merge Two Sorted Arrays into One.
+**LeetCode-style description:** Merge two sorted arrays into a single sorted array (the related LeetCode problem is “Merge Sorted Array,” where the first array has spare capacity).
+**Algorithm:** Use two read pointers and one result pointer, choose the smaller value, then copy remaining elements.
 ⚡ **O(N + M)** Time | **O(N + M)** Space
 ```java
 public int[] mergeArrays(int[] a, int[] b) {
@@ -255,6 +289,8 @@ public int[] mergeArrays(int[] a, int[] b) {
 ```
 
 ### Q18. Maximum Depth (Height) of a Binary Tree.
+**LeetCode description:** Given a binary tree root, return the number of nodes along the longest root-to-leaf path.
+**Algorithm:** Recursively compute both subtree depths and return one plus the larger depth; a null node has depth zero.
 ⚡ **O(N)** Time | **O(H)** Space — H = height of tree
 ```java
 public int maxDepth(TreeNode root) {
@@ -264,6 +300,8 @@ public int maxDepth(TreeNode root) {
 ```
 
 ### Q19. Remove Duplicates from a Sorted Array (in-place).
+**LeetCode description:** Modify a sorted array in place so each unique value appears once and return the number of unique values.
+**Algorithm:** Keep one pointer for the last unique value and scan with another; copy a value only when it differs from the previous unique value.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public int removeDuplicates(int[] nums) {
@@ -276,6 +314,8 @@ public int removeDuplicates(int[] nums) {
 ```
 
 ### Q20. Intersection of Two Arrays.
+**LeetCode description:** Given two arrays, return a result containing distinct values present in both. Output order is not specified.
+**Algorithm:** Store one array's values in a set, scan the second array, and add matches to a separate result set.
 ⚡ **O(N + M)** Time | **O(N)** Space
 ```java
 public int[] intersection(int[] nums1, int[] nums2) {
@@ -288,6 +328,8 @@ public int[] intersection(int[] nums1, int[] nums2) {
 ```
 
 ### Q21. Fibonacci Number (Iterative — O(1) Space).
+**LeetCode description:** Given `n`, calculate `F(n)` using `F(0) = 0`, `F(1) = 1`, and `F(n) = F(n-1) + F(n-2)`.
+**Algorithm:** Iteratively keep the previous two Fibonacci values and advance until `n`.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public int fib(int n) {
@@ -303,6 +345,8 @@ public int fib(int n) {
 ```
 
 ### Q22. Invert (Mirror) a Binary Tree.
+**LeetCode description:** Given a binary tree root, invert the tree by swapping every node's left and right children.
+**Algorithm:** Recursively invert both subtrees and swap their returned roots.
 ⚡ **O(N)** Time | **O(H)** Space
 ```java
 public TreeNode invertTree(TreeNode root) {
@@ -315,6 +359,8 @@ public TreeNode invertTree(TreeNode root) {
 ```
 
 ### Q23. Binary Tree Level Order Traversal (BFS).
+**LeetCode description:** Return the values of a binary tree by level, with one list per level.
+**Algorithm:** Use a FIFO queue, process exactly the nodes currently in the queue, and append each level's children for the next iteration.
 ⚡ **O(N)** Time | **O(N)** Space
 ```java
 public List<List<Integer>> levelOrder(TreeNode root) {
@@ -338,6 +384,8 @@ public List<List<Integer>> levelOrder(TreeNode root) {
 ```
 
 ### Q24. Validate a Binary Search Tree.
+**LeetCode description:** Determine whether a binary tree is a valid binary search tree, where every left descendant is lower and every right descendant is higher.
+**Algorithm:** Recursively carry valid exclusive `(min, max)` bounds; reject a node outside its bounds and narrow bounds for its subtrees.
 ⚡ **O(N)** Time | **O(H)** Space
 ```java
 public boolean isValidBST(TreeNode root) {
@@ -355,6 +403,8 @@ private boolean validate(TreeNode node, long min, long max) {
 ## 🟢 Tier 4: Medium Frequency
 
 ### Q25. Find Max and Min in an Array (Single Pass).
+**LeetCode-style description:** Find both the smallest and largest values in an array in a single pass (no exact canonical LeetCode problem for this standalone prompt).
+**Algorithm:** Initialize both values from the first element, then update minimum and maximum for each subsequent element.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public int[] findMinMax(int[] arr) {
@@ -368,6 +418,8 @@ public int[] findMinMax(int[] arr) {
 ```
 
 ### Q26. Factorial of a Number (Iterative).
+**LeetCode-style description:** Calculate `n! = n × (n-1) × ... × 1` iteratively (this is a general programming prompt rather than an exact canonical LeetCode problem).
+**Algorithm:** Start with 1 and multiply by every integer from 2 through `n`.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public long factorial(int n) {
@@ -378,6 +430,8 @@ public long factorial(int n) {
 ```
 
 ### Q27. Rotate an Array by K Positions.
+**LeetCode description:** Rotate an array to the right by `k` steps.
+**Algorithm:** Normalize `k` modulo the array length, then reverse the whole array, the first `k` elements, and the remaining elements.
 ⚡ **O(N)** Time | **O(1)** Space — Three-reversal trick
 ```java
 public void rotate(int[] nums, int k) {
@@ -394,6 +448,8 @@ private void reverse(int[] nums, int l, int r) {
 ```
 
 ### Q28. Sort an Array of 0s, 1s, and 2s (Dutch National Flag).
+**LeetCode description:** Given an array containing only 0, 1, and 2, sort it in place.
+**Algorithm:** Maintain low, middle, and high pointers. Place 0s left, 2s right, and advance across 1s.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public void sortColors(int[] nums) {
@@ -410,6 +466,8 @@ private void swap(int[] a, int i, int j) {
 ```
 
 ### Q29. Contains Duplicate — Check if any value appears twice.
+**LeetCode description:** Given an integer array, determine whether any value appears at least twice.
+**Algorithm:** Insert values into a set and return true as soon as insertion fails.
 ⚡ **O(N)** Time | **O(N)** Space
 ```java
 public boolean containsDuplicate(int[] nums) {
@@ -421,6 +479,8 @@ public boolean containsDuplicate(int[] nums) {
 ```
 
 ### Q30. Implement Stack using Two Queues.
+**LeetCode description:** Implement a LIFO stack using only queue operations.
+**Algorithm:** After adding a value, rotate the earlier elements behind it so the newest value becomes the queue front.
 ⚡ Push: **O(N)** | Pop: **O(1)**
 ```java
 class MyStack {
@@ -438,6 +498,8 @@ class MyStack {
 ```
 
 ### Q31. Implement Queue using Two Stacks.
+**LeetCode description:** Implement a FIFO queue using only stack operations.
+**Algorithm:** Push into an input stack. When needed, move elements to an output stack to reverse their order, amortizing transfer cost.
 ⚡ Amortised **O(1)** per operation
 ```java
 class MyQueue {
@@ -455,6 +517,8 @@ class MyQueue {
 ```
 
 ### Q32. Merge Overlapping Intervals.
+**LeetCode description:** Merge all overlapping intervals and return the resulting disjoint intervals.
+**Algorithm:** Sort by start, then append a new interval or extend the previous interval when the next start is within its end.
 ⚡ **O(N log N)** Time | **O(N)** Space
 ```java
 public int[][] merge(int[][] intervals) {
@@ -471,6 +535,8 @@ public int[][] merge(int[][] intervals) {
 ```
 
 ### Q33. Product of Array Except Self (without division).
+**LeetCode description:** Return an array where each output value is the product of all input values except its corresponding input value.
+**Algorithm:** Build left-prefix products in the result, then multiply by a right-running product in reverse.
 ⚡ **O(N)** Time | **O(1)** Space (output array doesn't count)
 ```java
 public int[] productExceptSelf(int[] nums) {
@@ -489,6 +555,8 @@ public int[] productExceptSelf(int[] nums) {
 ```
 
 ### Q34. Reverse Words in a String.
+**LeetCode description:** Reverse the word order in a string, remove leading/trailing spaces, and use one space between words.
+**Algorithm:** Trim and split on whitespace, then append words from right to left.
 ⚡ **O(N)** Time | **O(N)** Space
 ```java
 public String reverseWords(String s) {
@@ -503,6 +571,8 @@ public String reverseWords(String s) {
 ```
 
 ### Q35. Remove Nth Node From End of Linked List (One Pass).
+**LeetCode description:** Remove the `n`th node from the end of a singly linked list and return its head.
+**Algorithm:** Put fast `n + 1` edges ahead of a dummy/slow pair, advance both, then unlink slow's next node.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public ListNode removeNthFromEnd(ListNode head, int n) {
@@ -516,6 +586,8 @@ public ListNode removeNthFromEnd(ListNode head, int n) {
 ```
 
 ### Q36. Lowest Common Ancestor of a Binary Search Tree.
+**LeetCode description:** Find the lowest common ancestor of two nodes in a binary search tree.
+**Algorithm:** Starting at the root, move left if both nodes are lower and right if both are higher; otherwise the current node is the split point.
 ⚡ **O(H)** Time | **O(1)** Space (iterative)
 ```java
 public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
@@ -533,6 +605,8 @@ public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
 ## 🔵 Tier 5: Good to Know
 
 ### Q37. Check if a Number is Prime.
+**LeetCode-style description:** Determine whether an integer is prime (this is a general number-theory prompt rather than an exact canonical LeetCode problem).
+**Algorithm:** Reject values below 2 and test possible divisors efficiently up to the square root, with 2 and 3 special cases.
 ⚡ **O(√N)** Time | **O(1)** Space
 ```java
 public boolean isPrime(int n) {
@@ -546,6 +620,8 @@ public boolean isPrime(int n) {
 ```
 
 ### Q38. Reverse an Integer.
+**LeetCode description:** Reverse the digits of a signed 32-bit integer, returning 0 if the reversed value would overflow.
+**Algorithm:** Pop the least significant digit and build the reversed value using bounds checks or a long intermediate.
 ⚡ **O(log N)** Time | **O(1)** Space
 ```java
 public int reverse(int x) {
@@ -559,6 +635,8 @@ public int reverse(int x) {
 ```
 
 ### Q39. Check if a Linked List is a Palindrome.
+**LeetCode description:** Determine whether the values in a singly linked list form a palindrome.
+**Algorithm:** Find the middle, reverse the second half, and compare it node-by-node with the first half.
 ⚡ **O(N)** Time | **O(1)** Space — Reverse second half, then compare
 ```java
 public boolean isPalindrome(ListNode head) {
@@ -578,6 +656,8 @@ public boolean isPalindrome(ListNode head) {
 ```
 
 ### Q40. String Compression — "aabcccaaa" → "a2b1c3a3".
+**LeetCode-style description:** Replace each consecutive run of characters with the character followed by its run length; return the original string if compression does not shorten it (related to LeetCode's String Compression).
+**Algorithm:** Scan runs, append the character and count, and compare the result length with the input length.
 ⚡ **O(N)** Time | **O(N)** Space
 ```java
 public String compress(String s) {
@@ -594,6 +674,8 @@ public String compress(String s) {
 ```
 
 ### Q41. Climbing Stairs — How many distinct ways to reach the top?
+**LeetCode description:** Given `n` stairs, count distinct ways to reach the top if each move advances 1 or 2 steps.
+**Algorithm:** Iteratively compute Fibonacci-like totals `ways[i] = ways[i-1] + ways[i-2]` using two variables.
 ⚡ **O(N)** Time | **O(1)** Space — Same recurrence as Fibonacci
 ```java
 public int climbStairs(int n) {
@@ -609,6 +691,8 @@ public int climbStairs(int n) {
 ```
 
 ### Q42. Kth Largest Element in an Array.
+**LeetCode description:** Find the `k`th largest element in an unsorted array.
+**Algorithm:** Maintain a min-heap of size `k`; after processing all values, the heap root is the `k`th largest.
 ⚡ **O(N log K)** Time | **O(K)** Space — Min-Heap approach
 ```java
 public int findKthLargest(int[] nums, int k) {
@@ -622,6 +706,8 @@ public int findKthLargest(int[] nums, int k) {
 ```
 
 ### Q43. Search in Rotated Sorted Array.
+**LeetCode description:** Search for a target in a sorted array that has been rotated at an unknown pivot.
+**Algorithm:** Each binary-search iteration identifies the sorted half; if the target lies in that half, discard the other, otherwise discard the sorted half.
 ⚡ **O(log N)** Time | **O(1)** Space
 ```java
 public int search(int[] nums, int target) {
@@ -642,6 +728,8 @@ public int search(int[] nums, int target) {
 ```
 
 ### Q44. Number of Islands (BFS/DFS on a Grid).
+**LeetCode description:** Given a grid of `'1'` land and `'0'` water cells, count the 4-directionally connected land islands.
+**Algorithm:** Scan the grid; on unseen land, increment the count and DFS/BFS to mark the entire connected component.
 ⚡ **O(M × N)** Time | **O(M × N)** Space
 ```java
 public int numIslands(char[][] grid) {
@@ -660,6 +748,8 @@ private void dfs(char[][] grid, int i, int j) {
 ```
 
 ### Q45. Coin Change — Minimum coins to make a target amount.
+**LeetCode description:** Given coin denominations and an amount, return the fewest coins needed to make the amount or `-1` if impossible.
+**Algorithm:** Build bottom-up minimum counts for every amount; for each amount try each coin that fits and use `dp[amount-coin] + 1`.
 ⚡ **O(amount × N)** Time | **O(amount)** Space — DP
 ```java
 public int coinChange(int[] coins, int amount) {
@@ -674,6 +764,8 @@ public int coinChange(int[] coins, int amount) {
 ```
 
 ### Q46. Longest Consecutive Sequence.
+**LeetCode description:** Find the length of the longest sequence of consecutive integers in an unsorted array.
+**Algorithm:** Put values in a set, then only start counting sequences from values that have no predecessor.
 ⚡ **O(N)** Time | **O(N)** Space
 ```java
 public int longestConsecutive(int[] nums) {
@@ -692,6 +784,8 @@ public int longestConsecutive(int[] nums) {
 ```
 
 ### Q47. Group Anagrams.
+**LeetCode description:** Group strings that are anagrams of one another.
+**Algorithm:** Sort each string's characters to create a canonical key, then append the original string to that key's list.
 ⚡ **O(N × K log K)** Time | **O(N × K)** Space — K = max string length
 ```java
 public List<List<String>> groupAnagrams(String[] strs) {
@@ -707,6 +801,8 @@ public List<List<String>> groupAnagrams(String[] strs) {
 ```
 
 ### Q48. Find the Second Largest Element in an Array.
+**LeetCode-style description:** Find the second-largest distinct element in an array (no exact canonical LeetCode problem for this standalone prompt).
+**Algorithm:** Track largest and second-largest while scanning, updating both and ensuring the second value differs from the largest.
 ⚡ **O(N)** Time | **O(1)** Space
 ```java
 public int secondLargest(int[] arr) {
@@ -720,6 +816,8 @@ public int secondLargest(int[] arr) {
 ```
 
 ### Q49. Trapping Rain Water.
+**LeetCode description:** Given an elevation map array, compute how much rain water the bars can trap.
+**Algorithm:** Move from both ends with running left/right maximums; add trapped height on the side whose boundary is smaller.
 ⚡ **O(N)** Time | **O(1)** Space — Two-pointer approach
 ```java
 public int trap(int[] height) {
@@ -739,6 +837,8 @@ public int trap(int[] height) {
 ```
 
 ### Q50. Longest Palindromic Substring (Expand Around Center).
+**LeetCode description:** Given a string, return its longest palindromic substring.
+**Algorithm:** For every position, expand around both odd and even centers and retain the longest palindrome found.
 ⚡ **O(N²)** Time | **O(1)** Space
 ```java
 public String longestPalindrome(String s) {
