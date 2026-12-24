@@ -10,20 +10,20 @@
 
 | # | Module | Key Topics | File |
 |---|--------|-----------|------|
-| 1 | **Language (Core Java)** | Multithreading, JVM Internals, Collections, Functional Programming | [Module_1_language_core_java.md](Module_1_language_core_java.md) |
-| 2 | **Backend Framework (Spring Boot)** | IoC/DI, AOP, Security, REST, Spring MVC | [Module_2_backend_framework_springboot.md](Module_2_backend_framework_springboot.md) |
-| 3 | **DBMS (MySQL, PostgreSQL)** | SQL Optimization, Indexing, Transactions, ACID | [Module_3_dbms_mysql_postgresql.md](Module_3_dbms_mysql_postgresql.md) |
-| 4 | **ORM (JPA, Hibernate)** | Caching, N+1 Problem, Entity Lifecycle, Relationships | [Module_4_ORM_jpa_hibernate.md](Module_4_ORM_jpa_hibernate.md) |
-| 5 | **Frontend Framework (Angular)** | Angular Lifecycle, State Management, Rendering Strategies, Backend Integration | [Module_5_frontend_framework_angular.md](Module_5_frontend_framework_angular.md) |
-| 6 | **Microservices** | Service Discovery, Distributed Tracing, Resilience, API Gateway | [Module_6_Microservices.md](Module_6_Microservices.md) |
-| 7 | **Design Patterns** | Creational, Structural, Behavioral Patterns, Anti-patterns | [Module_7_Design_patterns.md](Module_7_Design_patterns.md) |
-| 8 | **DevOps (Docker, K8s, AWS)** | Containerization, Orchestration, CI/CD, Deployment | [Module_8_DevOps.md](Module_8_DevOps.md) |
-| 9 | **DSA** | Core Algorithms, Complexity Analysis, Custom DS Design | [Module_9_DSA.md](Module_9_DSA.md) |
+| 1 | **Language (Core Java)** | Multithreading, JVM Internals, Collections, Functional Programming | [module_1_language_core_java.md](module_1_language_core_java.md) |
+| 2 | **Backend Framework (Spring Boot)** | IoC/DI, AOP, Security, REST, Spring MVC | [module_2_backend_framework_springboot.md](module_2_backend_framework_springboot.md) |
+| 3 | **DBMS (MySQL, PostgreSQL)** | SQL Optimization, Indexing, Transactions, ACID | [module_3_dbms_mysql_postgresql.md](module_3_dbms_mysql_postgresql.md) |
+| 4 | **ORM (JPA, Hibernate)** | Caching, N+1 Problem, Entity Lifecycle, Relationships | [module_4_orm_jpa_hibernate.md](module_4_orm_jpa_hibernate.md) |
+| 5 | **Frontend Framework (Angular)** | Angular Lifecycle, State Management, Rendering Strategies, Backend Integration | [module_5_frontend_framework_angular.md](module_5_frontend_framework_angular.md) |
+| 6 | **Microservices** | Service Discovery, Distributed Tracing, Resilience, API Gateway | [module_6_microservices.md](module_6_microservices.md) |
+| 7 | **Design Patterns** | Creational, Structural, Behavioral Patterns, Anti-patterns | [module_7_design_patterns.md](module_7_design_patterns.md) |
+| 8 | **DevOps (Docker, K8s, AWS)** | Containerization, Orchestration, CI/CD, Deployment | [module_8_devops.md](module_8_devops.md) |
+| 9 | **DSA** | Core Algorithms, Complexity Analysis, Custom DS Design | [module_9_dsa.md](module_9_dsa.md) |
 
 ---
 **Bonus / Extra Resources:**
-- [System Design & Architecture](Bonus_System_Design.md)
-- [Topic Wise Master Q&A](../Master/Interview_QA_Master.md)
+- [System Design & Architecture](bonus_system_design.md)
+- [Topic Wise Master Q&A](../master/interview_qa_master.md)
 
 ---
 
