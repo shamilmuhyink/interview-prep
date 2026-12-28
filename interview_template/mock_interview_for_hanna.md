@@ -20,6 +20,19 @@ I would name the service or feature, the code/configuration I implemented, and t
 
 The request is authenticated and authorized, validated, passed to the relevant Spring Boot service, and mapped to internal state. In an e-commerce payment or shipment flow, the service calls an isolated Neoleep or Torod adapter and persists provider/internal identifiers. In notification or database flows, failures are bounded separately: HTTP/provider timeout, retry eligibility, callback/status handling, and reconciliation or manual handling.
 
+```mermaid
+flowchart LR
+    C[Client] --> G[API/Gateway]
+    G --> SEC[Authentication and Authorization]
+    SEC --> S[Spring Boot Service]
+    S --> DB[(Application Database)]
+    S --> A[Provider Adapter]
+    A --> P[Neoleep or Torod]
+    P --> CB[Response or Callback]
+    CB --> S
+    S --> R[State and Reconciliation]
+```
+
 **5. What trade-offs did you consider while working with microservices rather than a monolith?**
 
 I compare reliability, latency, consistency, operational complexity, and team ownership. Microservices allow independent deployment and scaling, but introduce network failures, distributed consistency, service discovery, observability, and deployment overhead. I would use them where module boundaries and independent delivery justify that cost, not simply because microservices were requested.
@@ -33,6 +46,19 @@ I worked on application payment flows involving Neoleep: initiating or processin
 **7. Walk through the payment flow.**
 
 The application validates the order and payment request, creates or uses a stable internal payment reference, invokes Neoleep with the required data, stores provider references, and exposes only safe client information. The server validates trusted response/callback data and allowed state transitions; a browser redirect is not treated as final confirmation.
+
+```mermaid
+sequenceDiagram
+    participant U as Customer
+    participant A as Application
+    participant N as Neoleep
+    U->>A: Initiate payment
+    A->>A: Validate order and create payment reference
+    A->>N: Create/submit payment
+    N-->>A: Response or asynchronous callback
+    A->>A: Validate identifiers, values, and state transition
+    A-->>U: Confirm or pending status
+```
 
 **8. How do you secure callbacks?**
 
@@ -76,6 +102,17 @@ An adapter maps internal shipment concepts and required address, parcel, service
 
 I validate and deduplicate events, map provider statuses to an internal state model, and apply timestamp/state rules so stale events cannot regress terminal states. Missing updates are reconciled through supported polling or a scheduled process.
 
+```mermaid
+flowchart LR
+    T[Torod] -->|Callback or Status| V[Validate and Deduplicate]
+    V --> M[Map to Internal State]
+    M --> O{Out of Order or Stale?}
+    O -->|Yes| I[Ignore or Controlled Reconciliation]
+    O -->|No| U[Update Shipment State]
+    I --> U
+    U --> DB[(Shipment Database)]
+```
+
 **18. What happens when label or pickup creation fails?**
 
 I classify provider errors as permanent/validation or transient/retryable according to the contract. Permanent errors require correction or manual handling; transient failures may be retried within bounds, with provider operation identifiers persisted to prevent duplicates.
@@ -113,6 +150,16 @@ It depends on criticality and operation: pending workflow, bounded queue/schedul
 **26. How would you use a circuit breaker for a dependency?**
 
 I use it for sustained failures or severe latency, with thresholds and reset probes appropriate to workload and downstream capacity. Retry policy and breaker state are coordinated so retries do not amplify load after the circuit opens.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Closed
+    Closed --> Open: Failure threshold reached
+    Open --> HalfOpen: Reset timeout
+    HalfOpen --> Closed: Recovery probe succeeds
+    HalfOpen --> Open: Recovery probe fails
+    Open --> Fallback: Calls rejected
+```
 
 **27. What are the main resilience trade-offs?**
 
@@ -174,6 +221,20 @@ I would choose session or bearer-token authentication based on the client, confi
 
 The client authenticates through the configured mechanism and presents a JWT on subsequent requests. The application validates the token and creates Spring Security Authentication, then endpoint/method/resource authorization decides access.
 
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant I as Identity/Auth
+    participant API as Spring Boot API
+    participant S as Spring Security
+    C->>I: Authenticate
+    I-->>C: JWT
+    C->>API: Request with JWT
+    API->>S: Validate token and build Authentication
+    S->>S: Check roles/authorities/resource
+    S-->>API: Allow or deny
+```
+
 **41. What JWT validation must be in place?**
 
 Signature or delegated resource-server verification, issuer and audience where applicable, expiry/not-before, supported algorithms, and token structure should be validated. Authorization claims are trusted only after the token and issuer have been validated.
@@ -210,7 +271,85 @@ I test anonymous/authenticated access, roles/authorities, missing/expired/malfor
 
 Trusting unverified algorithms or issuers, accepting the wrong audience, relying on client roles, storing excessive claims or sensitive data, assuming instant logout/revocation, and logging authorization headers are major risks.
 
-## Topic 7 - Deeper Follow-ups
+## Topic 7 - Deployment and Operations
+
+**58. Describe how you would package and deploy a Spring Boot microservice.**
+
+I would build a reproducible artifact, package it in a Docker image with a non-root runtime where appropriate, and deploy it through Kubernetes or the project’s existing platform. Configuration and secrets would come from environment/configuration resources and secrets management, not the image or source; health checks, resource requests/limits, and observability would be configured.
+
+**59. What is the difference between a Docker image and a running container?**
+
+An image is the immutable packaged application filesystem and metadata; a container is a running instance of that image with its runtime configuration and writable/container-specific state. Deployment issues should therefore distinguish image/build problems from runtime configuration, environment, network, permissions, or resource problems.
+
+**60. How did Docker and Kubernetes fit into the work described on your resume?**
+
+I would describe only the Docker/Kubernetes responsibilities I personally performed. Docker containerization can provide a consistent application runtime, while Kubernetes handles scheduling, scaling, service discovery, health/restart behavior, configuration, and rollout/rollback. Exact ingress, namespace, Helm/manifests, and cluster ownership should be project-specific.
+
+**61. What do you mean by worker-reader or writer-reader separation?**
+
+If the project uses a worker-reader or reader/worker split, the reader/API component serves synchronous reads and requests, while the worker component performs queued or scheduled background work. I would define the components, queues/topics, ownership, idempotency, retry/dead-letter behavior, scaling metrics, and failure/reconciliation boundaries. I would not assume this terminology means the same architecture in every system.
+
+```mermaid
+flowchart LR
+    C[Client] --> R[Reader/API Service]
+    R --> Q[(Queue or Topic)]
+    Q --> W[Worker Service]
+    R --> RD[(Read Database or Projection)]
+    W --> DB[(Writer Database)]
+    DB -.->|Replicate or Publish| RD
+```
+
+For a writer-reader/CQRS-style example, the writer API or domain service handles commands and writes, while the reader API/projection serves optimized queries. Event or replication lag should be observable and the system may need a pending/stale-read indicator.
+
+```mermaid
+flowchart LR
+    UI[Client] --> W[Writer API]
+    W --> WD[(Write Model Database)]
+    WD -->|Outbox/Event| P[Projector]
+    P --> RD[(Read Model or Projection)]
+    UI --> R[Reader API]
+    R --> RD
+```
+
+**62. How would you scale reader and worker components independently?**
+
+Reader instances can scale based on request concurrency, CPU, latency, or other service-specific metrics, subject to downstream database/provider capacity. Workers can scale based on queue depth, processing time, or scheduled workload, with bounded concurrency and retry behavior. Both need back-pressure and dependency limits rather than unbounded horizontal scaling.
+
+**63. What is a CI/CD pipeline for this application?**
+
+I would use stages for source checkout/build, automated tests, static/security checks where configured, artifact/image creation, vulnerability scanning, deployment to a controlled environment, smoke tests, and promotion. Production promotion should have approvals or an automated policy appropriate to the team and should not depend on manual changes made outside the pipeline.
+
+**64. Explain rolling, blue-green, and canary deployment.**
+
+Rolling deployment gradually replaces old instances. Blue-green deploys to a separate environment or version and switches traffic, enabling fast rollback but requiring capacity and traffic/database cutover planning. Canary sends traffic or a cohort to the new version first and expands if health and business metrics remain acceptable.
+
+```mermaid
+flowchart LR
+    LB[Load Balancer] --> B[Blue/Current]
+    LB -.->|Switch after validation| G[Green/New]
+    subgraph Deploy
+        B
+        G
+    end
+```
+
+**65. When would you choose blue-green deployment?**
+
+I would choose blue-green when the service and infrastructure support two environments, fast traffic rollback is valuable, and database/configuration compatibility can be managed. Its main costs are extra capacity, state/data cutover, and cleanup; it is not automatically safer if the database schema or provider changes are incompatible.
+
+**66. How do you make a database schema change safe across a blue-green or rolling deployment?**
+
+I prefer backward-compatible, phased migrations: expand schema and application compatibility, deploy/read from new behavior, backfill if required, then contract/remove old columns or constraints. Old and new application versions must coexist during rollout, and rollback/data-loss decisions must be planned before migration.
+
+**67. How do you monitor and roll back a deployment?**
+
+I compare health checks, error/latency signals, resource saturation, dependency/provider behavior, business metrics, and logs/traces against a baseline or pre-release gate. Rollback or traffic shift should be automated or controlled, but if the new version wrote data or changed external/provider state, rollback alone may need reconciliation or a forward fix.
+
+**68. How do you handle a failed production deployment?**
+
+I would contain the impact using traffic/feature controls, determine whether the issue is application, configuration, database/schema, infrastructure, or dependency related, and use rollback or a forward fix based on compatibility and data safety. I would preserve evidence, communicate status, verify recovery, and document the incident and preventive action.
+
+## Topic 8 - Deeper Follow-ups
 
 **50. What happens if both the primary provider and fallback fail?**
 
